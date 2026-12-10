@@ -32,7 +32,10 @@ p1Select.value = 'Scratch';
 p2Select.value = 'Scratch';
 
 // --- Calculate ---
-document.getElementById('calc-btn').addEventListener('click', () => {
+// Runs on the button AND whenever either dropdown changes, so the table on
+// screen always matches the handicaps showing (a stale result was being
+// mistaken for a wrong one, Dec 2026).
+function calculate() {
   const h1 = p1Select.value;
   const h2 = p2Select.value;
 
@@ -61,4 +64,8 @@ document.getElementById('calc-btn').addEventListener('click', () => {
     tbEl.hidden = true;
     resultEl.textContent = `Error: ${err.message}`;
   }
-});
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+p1Select.addEventListener('change', calculate);
+p2Select.addEventListener('change', calculate);

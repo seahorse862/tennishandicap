@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mltc-handicap-v10';
+const CACHE_NAME = 'mltc-handicap-v11';
 const FILES_TO_CACHE = [
   './',
   './index.html',
