@@ -1,0 +1,209 @@
+:root{
+  --grass: #173620;
+  --grass-light: #2E6B44;
+  --chalk: #F7F6F1;
+  --ball: #D7E85A;
+  --clay: #B5502C;
+  --ink: #16241C;
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  background: var(--grass);
+  background-image:
+    linear-gradient(180deg, var(--grass) 0%, var(--grass-light) 140%);
+  color: var(--chalk);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-header{
+  padding: 28px 20px 18px;
+  text-align: center;
+}
+
+.club-logo{
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.eyebrow{
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ball);
+  font-weight: 600;
+}
+
+.app-header h1{
+  font-family: 'Bebas Neue', 'Inter', sans-serif;
+  font-size: 44px;
+  letter-spacing: 0.02em;
+  margin: 4px 0 0;
+}
+
+main{
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.card{
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.status{
+  font-size: 14px;
+  color: #4a5b4f;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  background: #eef3e9;
+  border-radius: 10px;
+  border: 1px dashed #b8c9ae;
+}
+
+.player-row{
+  margin-bottom: 16px;
+}
+
+.player-row label{
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #33443a;
+}
+
+.player-row select{
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1.5px solid #cfd8c9;
+  background: #fff;
+  color: var(--ink);
+}
+
+.primary-btn{
+  width: 100%;
+  margin-top: 6px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 10px;
+  background: var(--clay);
+  color: #fff;
+  cursor: pointer;
+}
+
+.primary-btn:active{
+  transform: translateY(1px);
+}
+
+.result{
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.result-title{
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: var(--ball);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.score-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.score-table th, .score-table td{
+  padding: 6px 4px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.score-table th{
+  color: #9fb69a;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.score-table td:first-child, .score-table th:first-child{
+  text-align: left;
+  color: var(--ball);
+  font-weight: 700;
+}
+
+.tiebreak{
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--clay);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.install-hint{
+  text-align: center;
+  font-size: 13px;
+  color: #d9e6cf;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+.app-footer{
+  text-align: center;
+  margin-top: 24px;
+}
+
+.app-footer a{
+  color: var(--ball);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(215, 232, 90, 0.4);
+  padding-bottom: 2px;
+}
+
+.app-footer a:hover{
+  border-bottom-color: var(--ball);
+}
+
+.version{
+  margin-top: 8px;
+  font-size: 11px;
+  color: #7fa082;
+  letter-spacing: 0.04em;
+}
+
+.tb-note{
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.8;
+  margin-top: 3px;
+}
