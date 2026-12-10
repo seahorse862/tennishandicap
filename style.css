@@ -1,10 +1,12 @@
 :root{
-  --grass: #173620;
-  --grass-light: #2E6B44;
-  --chalk: #F7F6F1;
-  --ball: #D7E85A;
-  --clay: #B5502C;
-  --ink: #16241C;
+  /* TVAP brand palette (sampled from TVAP's logo files) */
+  --tvap-green: #169D3F;
+  --tvap-green-dark: #0E6B2B;
+  --tvap-lime: #DDDC12;
+  --tvap-magenta: #B82397;
+  --paper: #FFFFFF;
+  --mist: #F2F8EF;
+  --ink: #14301C;
   --radius: 14px;
 }
 
@@ -13,36 +15,58 @@
 body{
   margin: 0;
   min-height: 100vh;
-  background: var(--grass);
-  background-image:
-    linear-gradient(180deg, var(--grass) 0%, var(--grass-light) 140%);
-  color: var(--chalk);
+  background: var(--mist);
+  color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 .app-header{
-  padding: 28px 20px 18px;
+  padding: 24px 20px 20px;
+  margin-bottom: 22px;
   text-align: center;
+  background: var(--paper);
+  border-bottom: 6px solid var(--tvap-lime);
+  box-shadow: 0 2px 0 var(--tvap-green);
+}
+
+.logos{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.logo-divider{
+  width: 1.5px;
+  height: 52px;
+  background: #d5e3cf;
 }
 
 .club-logo{
   width: 64px;
   height: 64px;
   display: block;
-  margin: 0 auto 10px;
+}
+
+.tvap-logo{
+  height: 72px;
+  width: auto;
+  display: block;
 }
 
 .eyebrow{
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ball);
-  font-weight: 600;
+  color: var(--tvap-magenta);
+  font-weight: 700;
 }
 
 .app-header h1{
+  color: var(--tvap-green);
   font-family: 'Bebas Neue', 'Inter', sans-serif;
   font-size: 44px;
   letter-spacing: 0.02em;
@@ -56,11 +80,12 @@ main{
 }
 
 .card{
-  background: var(--chalk);
+  background: var(--paper);
   color: var(--ink);
   border-radius: var(--radius);
   padding: 22px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  box-shadow: 0 10px 28px rgba(14,107,43,0.14);
+  border-top: 5px solid var(--tvap-green);
 }
 
 .status{
@@ -68,9 +93,9 @@ main{
   color: #4a5b4f;
   margin: 0 0 18px;
   padding: 10px 12px;
-  background: #eef3e9;
+  background: var(--mist);
   border-radius: 10px;
-  border: 1px dashed #b8c9ae;
+  border: 1px dashed #a9d3a8;
 }
 
 .player-row{
@@ -90,7 +115,7 @@ main{
   padding: 12px 14px;
   font-size: 16px;
   border-radius: 10px;
-  border: 1.5px solid #cfd8c9;
+  border: 1.5px solid #c4dcc0;
   background: #fff;
   color: var(--ink);
 }
@@ -104,9 +129,13 @@ main{
   letter-spacing: 0.01em;
   border: none;
   border-radius: 10px;
-  background: var(--clay);
+  background: var(--tvap-green);
   color: #fff;
   cursor: pointer;
+}
+
+.primary-btn:hover{
+  background: var(--tvap-green-dark);
 }
 
 .primary-btn:active{
@@ -117,15 +146,15 @@ main{
   margin-top: 18px;
   padding: 14px;
   border-radius: 10px;
-  background: var(--ink);
-  color: var(--chalk);
+  background: var(--tvap-green-dark);
+  color: #fff;
 }
 
 .result-title{
   font-family: 'Bebas Neue', sans-serif;
   font-size: 22px;
   letter-spacing: 0.02em;
-  color: var(--ball);
+  color: var(--tvap-lime);
   text-align: center;
   margin-bottom: 10px;
 }
@@ -143,14 +172,14 @@ main{
 }
 
 .score-table th{
-  color: #9fb69a;
+  color: #b9dcbf;
   font-weight: 600;
   font-size: 12px;
 }
 
 .score-table td:first-child, .score-table th:first-child{
   text-align: left;
-  color: var(--ball);
+  color: var(--tvap-lime);
   font-weight: 700;
 }
 
@@ -158,7 +187,7 @@ main{
   margin-top: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: var(--clay);
+  background: var(--tvap-magenta);
   color: #fff;
   text-align: center;
   font-weight: 700;
@@ -168,7 +197,7 @@ main{
 .install-hint{
   text-align: center;
   font-size: 13px;
-  color: #d9e6cf;
+  color: #4d6655;
   margin-top: 20px;
   line-height: 1.5;
 }
@@ -179,23 +208,60 @@ main{
 }
 
 .app-footer a{
-  color: var(--ball);
+  color: var(--tvap-green-dark);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid rgba(215, 232, 90, 0.4);
+  border-bottom: 1px solid rgba(22, 157, 63, 0.35);
   padding-bottom: 2px;
 }
 
 .app-footer a:hover{
-  border-bottom-color: var(--ball);
+  border-bottom-color: var(--tvap-green);
 }
 
 .version{
   margin-top: 8px;
   font-size: 11px;
-  color: #7fa082;
+  color: #7d9583;
   letter-spacing: 0.04em;
+}
+
+.charity{
+  margin: 22px auto 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border-left: 5px solid var(--tvap-magenta);
+}
+
+.charity img{
+  height: 52px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.charity p{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.charity strong{
+  color: var(--tvap-green);
+}
+
+.charity .reg{
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tvap-magenta);
 }
 
 .tb-note{

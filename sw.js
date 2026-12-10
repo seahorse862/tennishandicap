@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mltc-handicap-v4';
+const CACHE_NAME = 'mltc-handicap-v5';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const FILES_TO_CACHE = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/mltc-logo-header.png'
+  './icons/mltc-logo-header.png',
+  './icons/tvap-tree.png'
 ];
 
 self.addEventListener('install', (event) => {

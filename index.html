@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173620">
-<title>MLTC DASH Handicap</title>
+<meta name="theme-color" content="#169D3F">
+<title>MLTC TVAP Handicap</title>
 
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -20,9 +20,13 @@
 <body>
 
 <header class="app-header">
-  <img src="icons/mltc-logo-header.png" alt="Maidenhead Lawn Tennis Club" class="club-logo">
+  <div class="logos">
+    <img src="icons/mltc-logo-header.png" alt="Maidenhead Lawn Tennis Club" class="club-logo">
+    <span class="logo-divider" aria-hidden="true"></span>
+    <img src="icons/tvap-tree.png" alt="TVAP – Thames Valley Adventure Playground" class="tvap-logo">
+  </div>
   <span class="eyebrow">Maidenhead LTC</span>
-  <h1>DASH Handicap Calculator</h1>
+  <h1>TVAP Handicap Calculator</h1>
 </header>
 
 <main>
@@ -50,10 +54,15 @@
   </p>
 
   <footer class="app-footer">
+    <div class="charity">
+      <img src="icons/tvap-tree.png" alt="" aria-hidden="true">
+      <p>This year's tournament proudly supports <strong>Thames Valley Adventure Playground</strong>, supporting children &amp; adults with special needs and their families.
+        <span class="reg">Registered Charity Number 1201368</span></p>
+    </div>
     <a href="https://clubspark.lta.org.uk/MaidenheadLawnTennisClub/Competition/DASHT26HandicapEvents" target="_blank" rel="noopener">
       Full handicap rules &amp; events →
     </a>
-    <div class="version">v1.0.0</div>
+    <div class="version">v1.1.0</div>
   </footer>
 </main>
 
