@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mltc-handicap-v6';
+const CACHE_NAME = 'mltc-handicap-v7';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -19,17 +19,34 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+// On update: delete old caches, take control, and reload any open pages
+// so phones still showing an older version (e.g. DASH) switch straight away.
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const oldKeys = keys.filter((k) => k !== CACHE_NAME);
+    await Promise.all(oldKeys.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (oldKeys.length > 0) {
+      const windows = await self.clients.matchAll({ type: 'window' });
+      windows.forEach((client) => client.navigate(client.url));
+    }
+  })());
 });
 
+// Network first, so changes show on the next open; saved copy when offline.
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });
