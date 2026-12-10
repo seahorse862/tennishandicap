@@ -26,9 +26,10 @@ const OWE_GAME_FLAGS = {
   0: [],
   1: [5],
   2: [3, 5],
-  // Dec 2026: Owe .3 changed to match the published club rules — the extra
-  // deficit falls on the EVEN games (e.g. O15.3 = -15, -30, -15, -30 ...).
-  3: [2, 4, 6],
+  // Owe extras fall on ODD games, Receive extras on EVEN games, so the two
+  // never stack in the same game (agreed with Sue, Dec 2026).
+  // e.g. O15.3 = -30, -15, -30, -15 ...   R15.3 = 15, 30, 15, 30 ...
+  3: [1, 3, 5],
   4: [1, 3, 5, 6],
   5: [1, 3, 4, 5, 6],
 };
