@@ -273,3 +273,12 @@ main{
   opacity: 0.8;
   margin-top: 3px;
 }
+
+.app-footer .charity a.tvap-link{
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tvap-green);
+  border-bottom: 1px solid rgba(22, 157, 63, 0.35);
+}
