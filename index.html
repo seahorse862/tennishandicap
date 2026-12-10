@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#169D3F">
+<meta name="theme-color" content="#0E3B1E">
 <title>MLTC TVAP Handicap</title>
 
 <link rel="manifest" href="manifest.json">
@@ -22,8 +22,9 @@
 <header class="app-header">
   <div class="logos">
     <img src="icons/mltc-logo-header.png" alt="Maidenhead Lawn Tennis Club" class="club-logo">
-    <span class="logo-divider" aria-hidden="true"></span>
-    <a href="https://www.tvap.co.uk/" target="_blank" rel="noopener"><img src="icons/tvap-tree.png" alt="TVAP – Thames Valley Adventure Playground" class="tvap-logo"></a>
+    <a href="https://www.tvap.co.uk/" target="_blank" rel="noopener" class="tvap-badge">
+      <img src="icons/tvap-tree.png" alt="TVAP – Thames Valley Adventure Playground">
+    </a>
   </div>
   <span class="eyebrow">Maidenhead LTC</span>
   <h1>TVAP Handicap Calculator</h1>
@@ -31,7 +32,7 @@
 
 <main>
   <section class="card">
-    <p class="status">Pick both players' handicaps and tap Calculate to see game-by-game scores and the tie-break start.</p>
+    <p class="status">Pick both handicaps, then tap Calculate.</p>
 
     <div class="player-row">
       <label for="p1">Player 1 handicap</label>
@@ -50,20 +51,19 @@
   </section>
 
   <p class="install-hint" id="install-hint" hidden>
-    📲 Tap <strong>Share → Add to Home Screen</strong> (iPhone) or use the install icon in your address bar (Android/Chrome) to install this as an app.
+    📲 Install: <strong>Share → Add to Home Screen</strong> (iPhone) or the install icon (Android).
   </p>
 
   <footer class="app-footer">
-    <div class="charity">
+    <div class="supporting">
       <img src="icons/tvap-tree.png" alt="" aria-hidden="true">
-      <p>This year's tournament proudly supports <strong>Thames Valley Adventure Playground</strong>, supporting children &amp; adults with special needs and their families.
-        <span class="reg">Registered Charity Number 1201368</span>
-        <a class="tvap-link" href="https://www.tvap.co.uk/" target="_blank" rel="noopener">Find out more about TVAP →</a></p>
+      <span>Supporting <strong>TVAP</strong> <span class="reg">· Reg No 1201368</span></span>
     </div>
-    <a href="https://clubspark.lta.org.uk/MaidenheadLawnTennisClub/Competition/TVAPT27Summary" target="_blank" rel="noopener">
-      Full handicap rules &amp; events →
-    </a>
-    <div class="version">v1.2.0</div>
+    <div class="footer-links">
+      <a href="https://clubspark.lta.org.uk/MaidenheadLawnTennisClub/Competition/TVAPT27Summary" target="_blank" rel="noopener">Rules &amp; events →</a>
+      <a href="https://www.tvap.co.uk/" target="_blank" rel="noopener">About TVAP →</a>
+    </div>
+    <div class="version">v1.3.0</div>
   </footer>
 </main>
 
